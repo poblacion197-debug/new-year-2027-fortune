@@ -328,7 +328,7 @@ input:focus-visible {
   top: calc(100% + 8px);
   left: 0;
   z-index: 42;
-  width: 212px;
+  width: 242px;
   padding: 10px;
   display: flex;
   flex-direction: column;
@@ -352,6 +352,68 @@ input:focus-visible {
 
 .options-menu .count-badge {
   margin-left: auto;
+}
+
+.menu-divider {
+  border-top: 2px dashed rgba(245, 199, 94, 0.34);
+  margin: 2px 0;
+}
+
+.menu-credit {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px 9px;
+  background: rgba(255, 240, 200, 0.05);
+  border: 2px solid rgba(245, 199, 94, 0.28);
+}
+
+.menu-credit__eyebrow {
+  margin: 0;
+  font-family: var(--font-chip);
+  font-size: 0.52rem;
+  letter-spacing: 0.06em;
+  color: var(--gold);
+}
+
+.menu-credit__name {
+  margin: 0;
+  font-family: var(--font-pixel);
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--gold-light);
+}
+
+.menu-credit__note {
+  margin: 0;
+  font-size: 0.72rem;
+  line-height: 1.38;
+  color: var(--text-faint);
+}
+
+.menu-credit__link {
+  margin-top: 3px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 32px;
+  padding: 0 9px;
+  background: rgba(24, 119, 242, 0.2);
+  border: 2px solid rgba(110, 178, 255, 0.68);
+  color: #EAF3FF;
+  text-decoration: none;
+  font-family: var(--font-chip);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+
+.menu-credit__link:hover {
+  background: #1877F2;
+  border-color: var(--gold-light);
+  color: #FFFFFF;
 }
 
 .px-pill {
@@ -2939,7 +3001,7 @@ body:has(.receipt-modal:not([hidden])) .toast.is-visible {
   }
 
   .options-menu {
-    width: min(220px, calc(100vw - 28px));
+    width: min(244px, calc(100vw - 24px));
   }
 
   .festive-trim {

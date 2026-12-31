@@ -27,4 +27,5 @@ npx serve .
 This project has no build step. Connect this repository to Vercel (Framework Preset: **Other**, Build Command: empty, Output Directory: `.`) and deploy.
 
 ## Credits
+- Created by **Jho Neil L. Poblacion** — [Facebook](https://www.facebook.com/jhoneil.poblacion.3) (if you want a website like this, feel free to reach out!)
 - Background Lo-Fi audio: [Relax & Chill: LOFI Beats with Pixel Art](https://www.youtube.com/watch?v=-NNZq45rZq8) by QAZZ LOFI.
