@@ -62,6 +62,7 @@ body {
   color: var(--text-light);
   background: #0B0A1D;
   overflow-x: hidden;
+  min-height: 100vh;
   min-height: 100svh;
   cursor: default;
   -webkit-text-size-adjust: 100%;
@@ -99,6 +100,10 @@ input:focus-visible {
 .scene-canvas,
 .fx-canvas {
   position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   inset: 0;
   width: 100%;
   height: 100%;
@@ -122,9 +127,11 @@ input:focus-visible {
 .app-shell {
   position: relative;
   z-index: 10;
+  min-height: 100vh;
   min-height: 100svh;
   max-width: 1120px;
   margin: 0 auto;
+  padding: 14px 18px 16px;
   padding:
     max(14px, env(safe-area-inset-top))
     max(clamp(12px, 3vw, 28px), env(safe-area-inset-right))
@@ -578,10 +585,14 @@ input:focus-visible {
 
 .stage[data-view="fireworks"] .fireworks-view {
   display: flex;
-  flex: 1;
+  flex: 1 0 auto;
   min-height: 0;
   justify-content: flex-end;
   pointer-events: none;
+}
+
+.fireworks-dock {
+  margin-top: auto;
 }
 
 /* ---------- View 1: Pixel New Year Welcome Landing Card ---------- */
@@ -717,6 +728,10 @@ input:focus-visible {
 /* ---------- View 3: Fireworks Showcase + Floating Fortune Cookies ---------- */
 .sky-showcase {
   position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   inset: 0;
   pointer-events: none;
   overflow: hidden;
@@ -2198,6 +2213,10 @@ input:focus-visible {
 
 .modal-backdrop {
   position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   inset: 0;
   z-index: 45;
   background: rgba(6, 5, 16, 0.8);
@@ -2211,6 +2230,7 @@ input:focus-visible {
   transform: translate(-50%, -50%);
   z-index: 55;
   width: min(94vw, 430px);
+  max-height: 92vh;
   max-height: min(92svh, 820px);
   background: #141028;
   border: 3px solid var(--gold);
@@ -2474,6 +2494,7 @@ input:focus-visible {
 /* ---------- Footer & Pixel Lo-Fi Bar ---------- */
 
 .site-footer {
+  margin-top: auto;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -2623,6 +2644,10 @@ input:focus-visible {
 
 .drawer-backdrop {
   position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   inset: 0;
   z-index: 40;
   background: rgba(6, 5, 16, 0.74);
@@ -3065,6 +3090,7 @@ body:has(.receipt-modal:not([hidden])) .toast.is-visible {
 
   .receipt-modal {
     width: 95vw;
+    max-height: 94vh;
     max-height: 94svh;
   }
 
@@ -3169,6 +3195,10 @@ body:has(.receipt-modal:not([hidden])) .toast.is-visible {
   .stage {
     justify-content: flex-start;
     padding-top: 8px;
+  }
+
+  .stage[data-view="fireworks"] {
+    justify-content: flex-end;
   }
 
   .hero-sign {
