@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>2027 New Year Fortune Cookie — Pixel Fireworks &amp; Good Luck</title>
+  <meta name="description" content="Celebrate New Year 2027 under pixel fireworks! Crack open a golden fortune cookie for random good luck, strictly positive encouragement, and a shareable fortune receipt.">
+  <meta name="theme-color" content="#0D0C21">
+  <!-- Open Graph / Social Share Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://new-year-2027-fortune.vercel.app/">
+  <meta property="og:site_name" content="2027 New Year Fortune Cookie">
+  <meta property="og:title" content="2027 New Year Fortune Cookie — Pixel Fireworks &amp; Good Luck">
+  <meta property="og:description" content="Crack open a golden pixel fortune cookie beneath the fireworks for random good luck, positive wishes, and your own 2027 fortune receipt.">
+  <meta property="og:image" content="https://new-year-2027-fortune.vercel.app/og-image.jpg">
+  <meta property="og:image:secure_url" content="https://new-year-2027-fortune.vercel.app/og-image.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="2027 New Year Fortune Cookie — Golden pixel fortune cookie beneath midnight fireworks">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="2027 New Year Fortune Cookie">
+  <meta name="twitter:description" content="Crack open a golden pixel fortune cookie beneath the fireworks for random good luck and strictly positive 2027 wishes!">
+  <meta name="twitter:image" content="https://new-year-2027-fortune.vercel.app/og-image.jpg">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%230d0c21'/%3E%3Crect x='2' y='2' width='1' height='1' fill='%23fde047'/%3E%3Crect x='13' y='3' width='1' height='1' fill='%23fb7185'/%3E%3Cpath d='M3 7h10v4H3zM4 5h8v2H4zM5 4h2v1H5zM9 4h2v1H9z' fill='%235a3014'/%3E%3Cpath d='M4 6h3v4H4zM9 6h3v4H9zM5 5h2v1H5zM9 5h2v1H9z' fill='%23f6c65b'/%3E%3Cpath d='M7 6h2v4H7z' fill='%239d4e18'/%3E%3Cpath d='M5 6h1v1H5zM10 6h1v1h-1z' fill='%23fff1b8'/%3E%3Cpath d='M7 9h2v2H7z' fill='%23faf2e1'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Pixelify+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Full-bleed pixel New Year skyline, harbor reflections, lanterns & fireworks -->
+  <canvas id="sceneCanvas" class="scene-canvas" aria-hidden="true"></canvas>
+  <!-- Crisp foreground cookie crumbs burst layer -->
+  <canvas id="fxCanvas" class="fx-canvas" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <!-- Top bar: top-left pixel hamburger options menu + Home shortcut + right Saved/countdown -->
+    <header class="top-bar">
+      <div class="top-left">
+        <div class="menu-wrap" id="menuWrap">
+        <button
+          type="button"
+          class="hamburger-btn"
+          id="menuToggle"
+          aria-expanded="false"
+          aria-controls="optionsMenu"
+          aria-haspopup="menu"
+          aria-label="Open options menu"
+        >
+          <span class="hamburger-icon" aria-hidden="true">
+            <span class="hamburger-icon__bar"></span>
+            <span class="hamburger-icon__bar"></span>
+            <span class="hamburger-icon__bar"></span>
+          </span>
+        </button>
+
+        <nav class="options-menu" id="optionsMenu" role="menu" aria-label="Options menu" hidden>
+          <button type="button" class="px-pill px-pill--fire menu-item" id="fireworksBtn" role="menuitem" title="Launch a grand New Year firework salvo">
+            <span class="px-icon" aria-hidden="true">
+              <svg viewBox="0 0 12 12" width="14" height="14" shape-rendering="crispEdges">
+                <rect x="5" y="0" width="2" height="4" fill="#FFE68C"/>
+                <rect x="5" y="8" width="2" height="4" fill="#FFE68C"/>
+                <rect x="0" y="5" width="4" height="2" fill="#FB7185"/>
+                <rect x="8" y="5" width="4" height="2" fill="#FB7185"/>
+                <rect x="4" y="4" width="4" height="4" fill="#FFF9DB"/>
+                <rect x="2" y="2" width="1" height="1" fill="#FDE047"/>
+                <rect x="9" y="2" width="1" height="1" fill="#38BDF8"/>
+                <rect x="2" y="9" width="1" height="1" fill="#C084FC"/>
+                <rect x="9" y="9" width="1" height="1" fill="#FB923C"/>
+              </svg>
+            </span>
+            <span class="px-pill__label">Fireworks</span>
+          </button>
+
+          <button type="button" class="px-pill px-pill--music menu-item" id="musicToggle" role="menuitem" aria-pressed="false" aria-label="Play or pause Lo-Fi background music">
+            <span class="px-eq" aria-hidden="true">
+              <span class="px-eq__bar"></span>
+              <span class="px-eq__bar"></span>
+              <span class="px-eq__bar"></span>
+            </span>
+            <span class="px-pill__label" id="musicLabel">LOFI</span>
+          </button>
+
+          <button type="button" class="px-pill menu-item" id="soundToggle" role="menuitem" aria-pressed="true" aria-label="Toggle sound effects">
+            <span class="px-icon px-icon--sound-on" aria-hidden="true">
+              <svg viewBox="0 0 14 14" width="14" height="14" shape-rendering="crispEdges">
+                <rect x="1" y="5" width="3" height="4" fill="currentColor"/>
+                <rect x="4" y="4" width="2" height="6" fill="currentColor"/>
+                <rect x="6" y="2" width="2" height="10" fill="currentColor"/>
+                <rect x="9" y="5" width="1" height="4" fill="#F8D57C"/>
+                <rect x="11" y="3" width="1" height="8" fill="#F8D57C"/>
+              </svg>
+            </span>
+            <span class="px-icon px-icon--sound-off" aria-hidden="true">
+              <svg viewBox="0 0 14 14" width="14" height="14" shape-rendering="crispEdges">
+                <rect x="1" y="5" width="3" height="4" fill="currentColor"/>
+                <rect x="4" y="4" width="2" height="6" fill="currentColor"/>
+                <rect x="6" y="2" width="2" height="10" fill="currentColor"/>
+                <rect x="9" y="5" width="1" height="1" fill="#FB7185"/>
+                <rect x="10" y="6" width="2" height="2" fill="#FB7185"/>
+                <rect x="12" y="5" width="1" height="1" fill="#FB7185"/>
+                <rect x="9" y="8" width="1" height="1" fill="#FB7185"/>
+                <rect x="12" y="8" width="1" height="1" fill="#FB7185"/>
+              </svg>
+            </span>
+            <span class="px-pill__label" id="soundLabel">SFX</span>
+          </button>
+        </nav>
+        </div>
+
+        <button type="button" class="header-home-btn" id="headerHomeBtn" aria-label="Back to home screen" hidden>
+          <span class="home-px-icon" aria-hidden="true">
+            <svg viewBox="0 0 10 10" width="14" height="14" shape-rendering="crispEdges">
+              <rect x="4" y="0" width="2" height="1" fill="currentColor"/>
+              <rect x="3" y="1" width="4" height="1" fill="currentColor"/>
+              <rect x="2" y="2" width="6" height="1" fill="currentColor"/>
+              <rect x="1" y="3" width="8" height="1" fill="currentColor"/>
+              <rect x="0" y="4" width="10" height="1" fill="currentColor"/>
+              <rect x="1" y="5" width="8" height="5" fill="currentColor"/>
+              <rect x="4" y="6" width="2" height="4" fill="#6E1C2A"/>
+            </svg>
+          </span>
+          <span class="header-home-btn__label">HOME</span>
+        </button>
+      </div>
+
+      <div class="top-right">
+        <button type="button" class="px-pill px-pill--saved" id="collectionToggle" aria-haspopup="dialog" aria-controls="collectionDrawer" aria-expanded="false">
+          <span class="px-icon" aria-hidden="true">
+            <svg viewBox="0 0 14 14" width="14" height="14" shape-rendering="crispEdges">
+              <rect x="6" y="1" width="2" height="3" fill="#FDE078"/>
+              <rect x="1" y="5" width="12" height="2" fill="#FDE078"/>
+              <rect x="3" y="7" width="8" height="2" fill="#F0B94D"/>
+              <rect x="4" y="9" width="2" height="3" fill="#F0B94D"/>
+              <rect x="8" y="9" width="2" height="3" fill="#F0B94D"/>
+              <rect x="2" y="11" width="2" height="2" fill="#D48D2B"/>
+              <rect x="10" y="11" width="2" height="2" fill="#D48D2B"/>
+            </svg>
+          </span>
+          <span class="px-pill__label">Saved</span>
+          <span class="count-badge" id="collectionCount">0</span>
+        </button>
+
+        <div class="clock-badge" id="newYearBadge" title="Local countdown to New Year 2027">
+          <span class="clock-badge__dot" aria-hidden="true"></span>
+          <span id="newYearBadgeText">2027 IN --:--:--</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Interactive Stage (Landing -> Cookie Booth) -->
+    <main class="stage" id="mainStage" data-view="landing">
+      <!-- View 1: Festive New Year 2027 Welcome Landing Page -->
+      <section class="landing-view" id="landingView" aria-label="Welcome to the 2027 Fortune Cookie Booth">
+        <div class="festive-panel landing-card">
+          <div class="garland" aria-hidden="true">
+            <div class="garland__wire"></div>
+            <span class="bulb bulb--gold"></span>
+            <span class="bulb bulb--crimson"></span>
+            <span class="bulb bulb--amber"></span>
+            <span class="bulb bulb--rose"></span>
+            <span class="bulb bulb--gold"></span>
+            <span class="bulb bulb--crimson"></span>
+            <span class="bulb bulb--amber"></span>
+            <span class="bulb bulb--rose"></span>
+            <span class="bulb bulb--gold"></span>
+          </div>
+
+          <div class="landing-card__inner">
+            <p class="landing-eyebrow">★ NEW YEAR'S EVE <span id="landingBadgeYear">2027</span> EDITION ★</p>
+
+            <div class="landing-medallion" aria-hidden="true">
+              <span class="landing-medallion__spark landing-medallion__spark--a"></span>
+              <span class="landing-medallion__spark landing-medallion__spark--b"></span>
+              <span class="landing-medallion__spark landing-medallion__spark--c"></span>
+              <div class="landing-cookie-sprite" data-cookie-sprite="whole"></div>
+            </div>
+
+            <h1 class="landing-title">
+              Welcome to <span class="hero-title__gold" id="landingYearSpan">2027</span>
+            </h1>
+            <p class="landing-kicker">Pixel New Year Fortune Cookie Booth</p>
+            <p class="landing-desc">
+              Step beneath the midnight fireworks, crack open a lucky golden cookie, and keep a strictly positive wish &amp; fortune receipt for the year ahead.
+            </p>
+
+            <div class="landing-features" aria-label="Highlights">
+              <span class="landing-chip">★ 86 POSITIVE WISHES</span>
+              <span class="landing-chip">✸ PIXEL FIREWORKS</span>
+              <span class="landing-chip">▤ LUCKY RECEIPT</span>
+            </div>
+
+            <div class="landing-cta">
+              <button type="button" class="px-btn px-btn--gold px-btn--hero" id="enterBoothBtn">
+                <span aria-hidden="true">★</span>
+                <span>Enter &amp; Draw a Cookie</span>
+                <span aria-hidden="true">→</span>
+              </button>
+              <button type="button" class="px-btn px-btn--dark px-btn--accent px-btn--hero-sub" id="enterSkyViewBtn">
+                <svg viewBox="0 0 12 12" width="15" height="15" shape-rendering="crispEdges" aria-hidden="true">
+                  <rect x="5" y="0" width="2" height="3" fill="#FFE68C"/>
+                  <rect x="5" y="9" width="2" height="3" fill="#FFE68C"/>
+                  <rect x="0" y="5" width="3" height="2" fill="#FB7185"/>
+                  <rect x="9" y="5" width="3" height="2" fill="#FB7185"/>
+                  <rect x="4" y="4" width="4" height="4" fill="#FFF9DB"/>
+                  <rect x="2" y="2" width="1" height="1" fill="#FDE047"/>
+                  <rect x="9" y="2" width="1" height="1" fill="#38BDF8"/>
+                  <rect x="2" y="9" width="1" height="1" fill="#53D47D"/>
+                  <rect x="9" y="9" width="1" height="1" fill="#F990BA"/>
+                </svg>
+                <span>Fireworks View</span>
+              </button>
+              <p class="landing-audio-note">♪ Lo-Fi beats auto-play at max volume when you open</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- View 3: Full-Screen Fireworks Showcase (Popping & Floating Fortune Cookies + Firework Theme Picker) -->
+      <section class="fireworks-view" id="fireworksView" aria-label="Fireworks Showcase and floating fortune cookies">
+        <div class="sky-showcase" id="skyShowcase" aria-live="polite"></div>
+
+        <div class="fireworks-dock" id="fireworksDock" role="toolbar" aria-label="Fireworks background themes">
+          <div class="fireworks-dock__top">
+            <div class="fireworks-dock__nav">
+              <button type="button" class="fw-nav-btn fw-nav-btn--home" id="fwHomeBtn" aria-label="Back to welcome screen">
+                <svg viewBox="0 0 10 10" width="12" height="12" shape-rendering="crispEdges" aria-hidden="true">
+                  <rect x="4" y="0" width="2" height="1" fill="currentColor"/>
+                  <rect x="3" y="1" width="4" height="1" fill="currentColor"/>
+                  <rect x="2" y="2" width="6" height="1" fill="currentColor"/>
+                  <rect x="1" y="3" width="8" height="1" fill="currentColor"/>
+                  <rect x="0" y="4" width="10" height="1" fill="currentColor"/>
+                  <rect x="1" y="5" width="8" height="5" fill="currentColor"/>
+                  <rect x="4" y="6" width="2" height="4" fill="#6E1C2A"/>
+                </svg>
+                <span>HOME</span>
+              </button>
+              <button type="button" class="fw-nav-btn fw-nav-btn--gold" id="fwDrawBtn">★ DRAW</button>
+            </div>
+            <span class="fireworks-dock__status" id="fwStatusText">Tap sky for fireworks · Tap a cookie to open</span>
+            <button type="button" class="fw-nav-btn fw-nav-btn--toggle is-active" id="fwWishesToggle" aria-pressed="true">
+              <span id="fwWishesLabel">COOKIES: ON</span>
+            </button>
+          </div>
+          <div class="fireworks-dock__themes" id="fwThemeGroup" role="group" aria-label="Choose firework background style">
+            <button type="button" class="fw-chip is-active" data-fw-theme="mix" aria-pressed="true">
+              <svg viewBox="0 0 10 10" width="12" height="12" shape-rendering="crispEdges" aria-hidden="true">
+                <rect x="1" y="1" width="3" height="3" fill="#FDE047"/>
+                <rect x="6" y="1" width="3" height="3" fill="#FB7185"/>
+                <rect x="1" y="6" width="3" height="3" fill="#53D47D"/>
+                <rect x="6" y="6" width="3" height="3" fill="#62B8FA"/>
+                <rect x="4" y="4" width="2" height="2" fill="#FFF9E6"/>
+              </svg>
+              <span>Mix</span>
+            </button>
+            <button type="button" class="fw-chip" data-fw-theme="normal" aria-pressed="false">
+              <span aria-hidden="true">✳</span><span>Normal</span>
+            </button>
+            <button type="button" class="fw-chip" data-fw-theme="heart" aria-pressed="false">
+              <span aria-hidden="true">♥</span><span>Heart</span>
+            </button>
+            <button type="button" class="fw-chip" data-fw-theme="clover" aria-pressed="false">
+              <span class="fw-chip__dot fw-chip__dot--lucky" aria-hidden="true"></span><span>Lucky</span>
+            </button>
+            <button type="button" class="fw-chip" data-fw-theme="star" aria-pressed="false">
+              <span aria-hidden="true">★</span><span>Star</span>
+            </button>
+            <button type="button" class="fw-chip" data-fw-theme="sakura" aria-pressed="false">
+              <span aria-hidden="true">❀</span><span>Sakura</span>
+            </button>
+            <button type="button" class="fw-chip" data-fw-theme="grand" aria-pressed="false">
+              <span aria-hidden="true">✸</span><span>Grand</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- View 2: Fortune Cookie Booth (Banner + 3-Cookie Stand / Crack / Postcard Reveal) -->
+      <div class="booth-view" id="boothView">
+      <!-- Gilded New Year Marquee Banner -->
+      <section class="hero-sign-wrap">
+        <div class="festive-trim">
+          <button type="button" class="trim-home-btn" id="backHomeBtn" aria-label="Back to welcome screen">
+            <svg viewBox="0 0 10 10" width="11" height="11" shape-rendering="crispEdges" aria-hidden="true">
+              <rect x="4" y="0" width="2" height="1" fill="currentColor"/>
+              <rect x="3" y="1" width="4" height="1" fill="currentColor"/>
+              <rect x="2" y="2" width="6" height="1" fill="currentColor"/>
+              <rect x="1" y="3" width="8" height="1" fill="currentColor"/>
+              <rect x="0" y="4" width="10" height="1" fill="currentColor"/>
+              <rect x="1" y="5" width="8" height="5" fill="currentColor"/>
+              <rect x="4" y="6" width="2" height="4" fill="#F6D585"/>
+            </svg>
+            <span>HOME</span>
+          </button>
+          <span class="festive-trim__bar" aria-hidden="true"></span>
+          <span class="festive-trim__star" aria-hidden="true">★ HAPPY NEW YEAR ★</span>
+          <span class="festive-trim__bar" aria-hidden="true"></span>
+          <span class="festive-trim__gem" aria-hidden="true"></span>
+        </div>
+        <div class="hero-sign">
+          <h1 class="hero-title">
+            <span class="hero-title__gold" id="heroYearSpan">2027</span> Fortune Cookie
+          </h1>
+          <p class="hero-subtitle">
+            Crack open a golden pixel cookie beneath the fireworks for random good luck and bright encouragement.
+          </p>
+        </div>
+      </section>
+
+      <section class="cookie-arena" id="cookieArena" data-state="tray" aria-label="Pixel fortune cookie stage">
+        <!-- State 1: Gilded Crimson & Midnight Festival Cookie Stand -->
+        <div class="tray-view" id="trayView">
+          <div class="festive-panel tray-panel">
+            <!-- Warm New Year gold & crimson pixel lantern garland -->
+            <div class="garland" aria-hidden="true">
+              <div class="garland__wire"></div>
+              <span class="bulb bulb--gold"></span>
+              <span class="bulb bulb--crimson"></span>
+              <span class="bulb bulb--amber"></span>
+              <span class="bulb bulb--rose"></span>
+              <span class="bulb bulb--gold"></span>
+              <span class="bulb bulb--crimson"></span>
+              <span class="bulb bulb--amber"></span>
+              <span class="bulb bulb--rose"></span>
+              <span class="bulb bulb--gold"></span>
+              <span class="bulb bulb--crimson"></span>
+              <span class="bulb bulb--gold"></span>
+            </div>
+
+            <div class="tray-panel__head">
+              <div class="name-step" id="nameStep">
+                <div class="name-step__row">
+                  <span class="step-pill">STEP 1</span>
+                  <label for="nameInput" class="name-step__label">Your Name First</label>
+                </div>
+                <div class="name-step__control">
+                  <input
+                    type="text"
+                    id="nameInput"
+                    class="name-step__input"
+                    maxlength="24"
+                    placeholder="Type your name to draw..."
+                    autocomplete="given-name"
+                    aria-describedby="nameStatusText"
+                  >
+                </div>
+                <p class="name-step__status" id="nameStatusText">Enter your name first to unlock the lucky spin!</p>
+              </div>
+            </div>
+
+            <!-- Blox-Fruits style Horizontal Pixel Cookie Spinner Reel (random spin only) -->
+            <div class="cookie-shelf" id="cookieShelf" data-ready="false" data-spinning="false">
+              <div class="spinner-header">
+                <p class="spin-banner" id="spinBanner" aria-live="polite">COOKIE SPINNER · HIT SPIN TO ROLL</p>
+              </div>
+
+              <div class="spinner-stage">
+                <!-- Center golden pointer arrows (top ▼ and bottom ▲) -->
+                <div class="spinner-pointer spinner-pointer--top" aria-hidden="true"></div>
+                <div class="spinner-pointer spinner-pointer--bottom" aria-hidden="true"></div>
+                <div class="spinner-centerline" aria-hidden="true"></div>
+
+                <!-- Masked horizontal reel viewport -->
+                <div class="spinner-viewport" id="spinnerViewport" aria-hidden="true">
+                  <div class="spinner-track" id="spinnerTrack">
+                    <!-- Populated dynamically with classic golden pixel cookie cards -->
+                  </div>
+                </div>
+              </div>
+
+              <div class="shelf-ledge" aria-hidden="true">
+                <div class="shelf-ledge__gold"></div>
+              </div>
+            </div>
+
+            <div class="tray-actions">
+              <button type="button" class="px-btn px-btn--gold px-btn--spin" id="randomPickBtn">
+                <span class="spin-btn-icon" aria-hidden="true">
+                  <svg viewBox="0 0 12 12" width="15" height="15" shape-rendering="crispEdges" style="display:block;">
+                    <rect x="3" y="1" width="6" height="2" fill="currentColor"/>
+                    <rect x="1" y="3" width="2" height="6" fill="currentColor"/>
+                    <rect x="3" y="9" width="5" height="2" fill="currentColor"/>
+                    <rect x="9" y="3" width="2" height="3" fill="currentColor"/>
+                    <rect x="7" y="5" width="5" height="2" fill="currentColor"/>
+                    <rect x="9" y="7" width="2" height="1" fill="currentColor"/>
+                  </svg>
+                </span>
+                <span id="spinBtnText">Spin Cookie Spinner!</span>
+              </button>
+              <p class="tray-hint" id="trayHint">Random draw only · Tap the night sky for extra fireworks!</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- State 2: Hero Pixel Sunburst & Cracking Stage -->
+        <div class="crack-stage" id="crackStage" aria-hidden="true">
+          <div class="crack-sunburst" aria-hidden="true"></div>
+          <div class="crack-shockwave" aria-hidden="true"></div>
+          <div class="crack-glow-px" aria-hidden="true"></div>
+          <div class="crack-cookie-wrap" id="crackCookieWrap">
+            <div class="crack-slip-peek">
+              <span class="crack-slip-peek__bar"></span>
+              <span class="crack-slip-peek__star">★</span>
+              <span class="crack-slip-peek__bar"></span>
+            </div>
+            <div class="crack-halves">
+              <div class="crack-half crack-half--left" id="crackLeftSprite" data-cookie-sprite="left"></div>
+              <div class="crack-half crack-half--right" id="crackRightSprite" data-cookie-sprite="right"></div>
+            </div>
+          </div>
+          <p class="crack-caption" id="crackCaption">CRACKING OPEN YOUR 2027 LUCK...</p>
+        </div>
+
+        <!-- State 3: Two-Column New Year Celebration Reveal -->
+        <div class="fortune-stage" id="fortuneStage">
+          <div class="reveal-grid">
+            <!-- Left dark midnight-velvet festival control panel -->
+            <div class="festive-panel control-panel">
+              <div class="garland" aria-hidden="true">
+                <div class="garland__wire"></div>
+                <span class="bulb bulb--gold"></span>
+                <span class="bulb bulb--crimson"></span>
+                <span class="bulb bulb--amber"></span>
+                <span class="bulb bulb--rose"></span>
+                <span class="bulb bulb--gold"></span>
+                <span class="bulb bulb--crimson"></span>
+                <span class="bulb bulb--gold"></span>
+              </div>
+
+              <h2 class="control-panel__title">Your 2027 blessing</h2>
+
+              <div class="theme-grid" id="themeGrid" role="list" aria-label="Positive New Year themes">
+                <!-- Filled dynamically with crisp pixel icons -->
+              </div>
+
+              <p class="control-panel__note" id="controlNote">
+                Only positive encouragement inside every cookie.
+              </p>
+
+              <div class="control-name">
+                <label for="nameInputReveal" class="control-name__label">Addressed to</label>
+                <input
+                  type="text"
+                  id="nameInputReveal"
+                  class="control-name__input"
+                  maxlength="24"
+                  placeholder="your name (optional)"
+                  autocomplete="given-name"
+                >
+              </div>
+
+              <div class="control-btns">
+                <button type="button" class="px-btn px-btn--gold px-btn--full" id="drawAgainBtn">
+                  Crack another cookie
+                </button>
+                <div class="control-btns__row">
+                  <button type="button" class="px-btn px-btn--dark px-btn--accent" id="receiptBtn" aria-haspopup="dialog" aria-controls="receiptModal">
+                    <svg viewBox="0 0 12 14" width="13" height="15" shape-rendering="crispEdges" aria-hidden="true">
+                      <rect x="1" y="1" width="10" height="11" fill="#FBF4E4"/>
+                      <rect x="1" y="12" width="2" height="1" fill="#FBF4E4"/>
+                      <rect x="5" y="12" width="2" height="1" fill="#FBF4E4"/>
+                      <rect x="9" y="12" width="2" height="1" fill="#FBF4E4"/>
+                      <rect x="3" y="3" width="6" height="1" fill="#9A252C"/>
+                      <rect x="3" y="5" width="6" height="1" fill="#291815"/>
+                      <rect x="3" y="7" width="4" height="1" fill="#291815"/>
+                      <rect x="3" y="9" width="6" height="1" fill="#846458"/>
+                    </svg>
+                    <span>Receipt</span>
+                  </button>
+                  <button type="button" class="px-btn px-btn--dark" id="shareBtn">
+                    <svg viewBox="0 0 14 14" width="13" height="13" shape-rendering="crispEdges" aria-hidden="true">
+                      <rect x="6" y="1" width="2" height="7" fill="#FDE078"/>
+                      <rect x="4" y="3" width="2" height="2" fill="#FDE078"/>
+                      <rect x="8" y="3" width="2" height="2" fill="#FDE078"/>
+                      <rect x="2" y="7" width="2" height="5" fill="currentColor"/>
+                      <rect x="10" y="7" width="2" height="5" fill="currentColor"/>
+                      <rect x="2" y="11" width="10" height="2" fill="currentColor"/>
+                    </svg>
+                    <span>Share</span>
+                  </button>
+                </div>
+              </div>
+
+              <p class="deck-status" id="deckStatus"></p>
+            </div>
+
+            <!-- Right warm ivory New Year celebration postcard -->
+            <article class="airmail-card" id="fortuneSlip" aria-label="Your New Year fortune slip">
+              <div class="airmail-card__inner">
+                <div class="postcard-top">
+                  <div class="postcard-titles">
+                    <p class="postcard-eyebrow" id="slipFor">A 2027 GOOD LUCK BLESSING</p>
+                    <h2 class="postcard-wish" id="slipWish">Radiant Mornings</h2>
+                  </div>
+                  <div class="stamp-box" id="slipStamp" aria-hidden="true">
+                    <div class="stamp-box__sprite" id="slipStampSprite"></div>
+                  </div>
+                </div>
+
+                <div class="dotted-rule" aria-hidden="true"></div>
+
+                <blockquote class="postcard-text" id="slipText">
+                  This year will surprise you with small, unmistakable moments of joy right when you need them most.
+                </blockquote>
+
+                <div class="dotted-rule dotted-rule--soft" aria-hidden="true"></div>
+
+                <dl class="lucky-row">
+                  <div class="lucky-cell lucky-cell--nums">
+                    <dt>Lucky Numbers</dt>
+                    <dd id="slipNumbers">07 · 14 · 22 · 39 · 58 · 81</dd>
+                  </div>
+                  <div class="lucky-cell">
+                    <dt id="slipWordLabel">Word of 2027</dt>
+                    <dd id="slipWord">Delight</dd>
+                  </div>
+                  <div class="lucky-cell">
+                    <dt>Lucky Color</dt>
+                    <dd class="lucky-color">
+                      <span class="lucky-color__swatch" id="slipColorSwatch" aria-hidden="true"></span>
+                      <span id="slipColorName">Champagne Gold</span>
+                    </dd>
+                  </div>
+                </dl>
+
+                <div class="postcard-foot">
+                  <span class="postcard-sign" id="slipSign">Wishing you bright days,</span>
+                  <span class="postcard-badge" id="slipCatBadge">JOY &amp; WONDER</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div id="srAnnounce" class="sr-only" aria-live="polite"></div>
+      </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <!-- Compact Pixel Lo-Fi Background Music Bar (Always Max Volume) -->
+      <div class="lofi-bar" id="lofiBar" data-playing="false">
+        <button type="button" class="lofi-bar__play" id="lofiPlayBtn" aria-label="Play or pause Lo-Fi beats">
+          <span class="lofi-bar__play-icon" id="lofiPlayIcon" aria-hidden="true">▶</span>
+        </button>
+        <div class="lofi-disc" aria-hidden="true">
+          <svg class="lofi-disc__svg" viewBox="0 0 16 16" shape-rendering="crispEdges">
+            <!-- Outer vinyl disc circle -->
+            <rect x="5" y="0" width="6" height="16" fill="#0A0814"/>
+            <rect x="0" y="5" width="16" height="6" fill="#0A0814"/>
+            <rect x="3" y="1" width="10" height="14" fill="#0A0814"/>
+            <rect x="1" y="3" width="14" height="10" fill="#0A0814"/>
+            <rect x="2" y="2" width="12" height="12" fill="#0A0814"/>
+            <!-- Vinyl body -->
+            <rect x="5" y="1" width="6" height="14" fill="#201A36"/>
+            <rect x="1" y="5" width="14" height="6" fill="#201A36"/>
+            <rect x="3" y="2" width="10" height="12" fill="#201A36"/>
+            <rect x="2" y="3" width="12" height="10" fill="#201A36"/>
+            <!-- Grooves -->
+            <rect x="5" y="2" width="6" height="1" fill="#372F57"/>
+            <rect x="5" y="13" width="6" height="1" fill="#372F57"/>
+            <rect x="2" y="5" width="1" height="6" fill="#372F57"/>
+            <rect x="13" y="5" width="1" height="6" fill="#372F57"/>
+            <!-- Spinning vinyl sheen highlights (makes rotation super clear!) -->
+            <rect x="3" y="3" width="2" height="1" fill="#6E649E"/>
+            <rect x="2" y="4" width="1" height="1" fill="#6E649E"/>
+            <rect x="4" y="4" width="1" height="1" fill="#FFF0B8"/>
+            <rect x="11" y="12" width="2" height="1" fill="#6E649E"/>
+            <rect x="13" y="11" width="1" height="1" fill="#6E649E"/>
+            <rect x="11" y="11" width="1" height="1" fill="#FFF0B8"/>
+            <!-- Festive crimson & gold center record label -->
+            <rect x="6" y="5" width="4" height="6" fill="#C43339"/>
+            <rect x="5" y="6" width="6" height="4" fill="#C43339"/>
+            <rect x="6" y="6" width="4" height="1" fill="#FDE078"/>
+            <rect x="6" y="9" width="4" height="1" fill="#F5B94E"/>
+            <!-- Center spindle hole -->
+            <rect x="7" y="7" width="2" height="2" fill="#0A0814"/>
+          </svg>
+        </div>
+        <div class="lofi-bar__info">
+          <span class="lofi-bar__track">
+            <span class="px-eq px-eq--sm" aria-hidden="true">
+              <span class="px-eq__bar"></span>
+              <span class="px-eq__bar"></span>
+              <span class="px-eq__bar"></span>
+            </span>
+            <span id="lofiStatusText">LOFI · Relax &amp; Chill Beats (QAZZ LOFI)</span>
+          </span>
+        </div>
+        <span class="lofi-bar__max" aria-label="Maximum volume enabled">MAX</span>
+        <a
+          class="lofi-bar__link"
+          href="https://www.youtube.com/watch?v=-NNZq45rZq8"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Open track on YouTube"
+          aria-label="Open Relax & Chill: LOFI Beats with Pixel Art on YouTube"
+        >YT ↗</a>
+      </div>
+      <p id="footerText">HAPPY NEW YEAR 2027 · TAP THE SKY FOR FIREWORKS · 100% POSITIVE WISHES</p>
+    </footer>
+  </div>
+
+  <!-- Hidden YouTube IFrame audio host (kept 1x1 offscreen so browser allows background playback) -->
+  <div class="yt-audio-host" aria-hidden="true">
+    <div id="ytPlayerMount"></div>
+  </div>
+
+  <!-- Pixel Thermal Fortune Receipt Preview Modal -->
+  <div class="modal-backdrop" id="receiptBackdrop" hidden></div>
+  <div class="receipt-modal" id="receiptModal" role="dialog" aria-modal="true" aria-labelledby="receiptModalTitle" hidden>
+    <div class="receipt-modal__bar">
+      <h2 class="receipt-modal__title" id="receiptModalTitle">2027 Fortune Receipt</h2>
+      <button type="button" class="drawer__close" id="closeReceiptBtn" aria-label="Close receipt preview">
+        ✕
+      </button>
+    </div>
+
+    <div class="receipt-modal__scroll">
+      <!-- Authentic Serrated Thermal Paper Receipt -->
+      <div class="receipt-paper" id="receiptPaper">
+        <div class="receipt-paper__body">
+          <div class="receipt-cookie-mini" id="rcptCookieMini" data-cookie-sprite="whole" aria-hidden="true"></div>
+          <p class="rcpt-brand" id="rcptBrand">★ 2027 FORTUNE BOOTH ★</p>
+          <p class="rcpt-sub">NEW YEAR'S EVE FIREWORKS FEST</p>
+
+          <div class="rcpt-rule"></div>
+
+          <div class="rcpt-meta">
+            <div class="rcpt-row"><span>DATE</span><span id="rcptDate">DEC 31, 2026</span></div>
+            <div class="rcpt-row"><span>TIME</span><span id="rcptTime">18:45</span></div>
+            <div class="rcpt-row"><span>ORDER #</span><span id="rcptOrder">NY2027-001</span></div>
+            <div class="rcpt-row"><span>GUEST</span><span id="rcptGuest">LUCKY VISITOR</span></div>
+          </div>
+
+          <div class="rcpt-rule rcpt-rule--double"></div>
+
+          <div class="rcpt-items">
+            <div class="rcpt-row"><span id="rcptCookieLine">1x GOLDEN COOKIE</span><span id="rcptCookiePrice">FREE</span></div>
+            <div class="rcpt-row"><span>1x GOOD LUCK BLESSING</span><span>100%</span></div>
+            <div class="rcpt-row"><span>1x POSITIVE VIBES</span><span>100%</span></div>
+          </div>
+
+          <div class="rcpt-rule"></div>
+
+          <div class="rcpt-fortune">
+            <p class="rcpt-fortune__tag" id="rcptCategory">[ JOY &amp; WONDER ]</p>
+            <h3 class="rcpt-fortune__wish" id="rcptWish">RADIANT MORNINGS</h3>
+            <p class="rcpt-fortune__text" id="rcptText">
+              "This year will surprise you with small, unmistakable moments of joy right when you need them most."
+            </p>
+          </div>
+
+          <div class="rcpt-rule"></div>
+
+          <div class="rcpt-meta">
+            <div class="rcpt-row"><span id="rcptWordKey">WORD OF 2027</span><span id="rcptWord">DELIGHT</span></div>
+            <div class="rcpt-row">
+              <span>LUCKY COLOR</span>
+              <span class="rcpt-color-val">
+                <span class="rcpt-swatch" id="rcptColorSwatch" aria-hidden="true"></span>
+                <span id="rcptColor">CHAMPAGNE GOLD</span>
+              </span>
+            </div>
+            <div class="rcpt-row"><span>LUCKY NOS</span><span id="rcptNums">07·14·22·39·58·81</span></div>
+          </div>
+
+          <div class="rcpt-rule rcpt-rule--double"></div>
+
+          <div class="rcpt-totals">
+            <div class="rcpt-row rcpt-row--bold"><span>TOTAL GOOD LUCK</span><span>PRICELESS</span></div>
+            <div class="rcpt-row"><span>BAD VIBES</span><span>$0.00</span></div>
+          </div>
+
+          <div class="rcpt-barcode" id="rcptBarcode" aria-hidden="true"></div>
+          <p class="rcpt-serial" id="rcptSerial">NY2027-071422395881</p>
+          <p class="rcpt-foot" id="rcptFoot">* KEEP THIS RECEIPT FOR GOOD LUCK *</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="receipt-modal__actions">
+      <button type="button" class="px-btn px-btn--gold" id="downloadReceiptBtn">
+        Save PNG
+      </button>
+      <button type="button" class="px-btn px-btn--dark px-btn--accent" id="shareReceiptBtn">
+        Share Image
+      </button>
+      <button type="button" class="px-btn px-btn--dark" id="copyReceiptBtn">
+        Copy Text
+      </button>
+    </div>
+  </div>
+
+  <!-- Slide-over Saved Wishes Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="drawer" id="collectionDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
+    <div class="drawer__gold-top" aria-hidden="true"></div>
+    <div class="drawer__head">
+      <div>
+        <h2 class="drawer__title" id="drawerTitle">Saved 2027 Wishes</h2>
+        <p class="drawer__sub" id="collectionProgress">0 of 86 unlocked</p>
+      </div>
+      <button type="button" class="drawer__close" id="closeDrawerBtn" aria-label="Close saved wishes">
+        ✕
+      </button>
+    </div>
+
+    <div class="progress-track" aria-hidden="true">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <div class="drawer__body" id="collectionList"></div>
+
+    <div class="drawer__foot">
+      <button type="button" class="btn-text" id="clearHistoryBtn" hidden>Reset collection</button>
+    </div>
+  </aside>
+
+  <!-- Pixel Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="fortunes.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
