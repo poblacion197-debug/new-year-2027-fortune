@@ -547,7 +547,6 @@
   const menuWrap = document.getElementById("menuWrap");
   const menuToggle = document.getElementById("menuToggle");
   const optionsMenu = document.getElementById("optionsMenu");
-  const fireworksBtn = document.getElementById("fireworksBtn");
   const musicToggle = document.getElementById("musicToggle");
   const musicLabel = document.getElementById("musicLabel");
   const lofiBar = document.getElementById("lofiBar");
@@ -961,18 +960,31 @@
               ev.target.playVideo();
             } catch (_) {}
 
-            // If browser blocked cold unmuted autoplay, pre-start muted so first tap unmutes instantly
+            // Only fall back to muted pre-roll if the browser truly blocked autoplay
+            // (do NOT mute while BUFFERING on a slow connection!)
             window.clearTimeout(ytFallbackTimer);
             ytFallbackTimer = window.setTimeout(() => {
               if (!ytPlaying && !ytUserPaused && ytReady && ytPlayer) {
                 try {
-                  if (typeof ytPlayer.mute === "function") ytPlayer.mute();
-                  ytMuted = true;
-                  ytPlayer.playVideo();
+                  const st = typeof ytPlayer.getPlayerState === "function" ? ytPlayer.getPlayerState() : -1;
+                  if (st === -1 || st === 5) {
+                    if (typeof ytPlayer.mute === "function") ytPlayer.mute();
+                    ytMuted = true;
+                    ytPlayer.playVideo();
+                  }
                 } catch (_) {}
                 updateMusicUI();
               }
-            }, 650);
+            }, 1400);
+            updateMusicUI();
+          },
+          onAutoplayBlocked: (ev) => {
+            if (ytUserPaused) return;
+            try {
+              if (typeof ev.target.mute === "function") ev.target.mute();
+              ytMuted = true;
+              ev.target.playVideo();
+            } catch (_) {}
             updateMusicUI();
           },
           onStateChange: (ev) => {
@@ -3465,14 +3477,7 @@
     shareReceiptBtn.addEventListener("click", () => shareReceipt(receiptEntry || currentEntry, false));
     copyReceiptBtn.addEventListener("click", () => copyReceiptText(receiptEntry || currentEntry));
 
-    fireworksBtn.addEventListener("click", () => {
-      setMenuOpen(false);
-      launchGrandSalvo(5);
-      playFireworkPop(0.32);
-      window.setTimeout(() => playFireworkPop(0.24), 260);
-    });
-
-    // Unlock max-volume audio instantaneously on the very first touch, click, or key anywhere on the page
+    // Unlock max-volume audio instantaneously on the very first touch, click, scroll, or key anywhere on the page
     const unlockAutoplay = (e) => {
       if (ytUserPaused) return;
       if (e.target && e.target.closest && e.target.closest("#musicToggle, #lofiPlayBtn, .lofi-bar__link")) return;
@@ -3480,7 +3485,7 @@
         startLofiPlayback(true);
       }
     };
-    ["pointerdown", "touchstart", "keydown"].forEach((evt) => {
+    ["pointerdown", "touchstart", "touchend", "click", "keydown"].forEach((evt) => {
       document.addEventListener(evt, unlockAutoplay, { capture: true, passive: true });
     });
 
